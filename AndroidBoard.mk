@@ -25,11 +25,10 @@ TARGET_EMMC_BOOTLOADER := $(TARGET_BOARD_UNSIGNED_ABL_DIR)/unsigned_abl.elf
 SIGN_ABL := $(PRODUCT_OUT)/abl.elf
 
 SECIMAGE_BASE :=  $(QCPATH)/sectools
-SECTOOLS_SECURITY_PROFILE := $(SECIMAGE_BASE)/config/integration/secimagev3.xml
+SECTOOLS_SECURITY_PROFILE := $(SECIMAGE_BASE)/config/integration/secimage_eccv3.xml
 SIGN_ID := abl
 INSTALL_FILE_NAME := abl.elf
-PRIVATE_SOC_VERS := "0x9002 0x9007"
-
+PRIVATE_SOC_VERS := "0x9002 0x9003 0x9007"
 define sec-image-generate
         echo "Generating signed appsbl using secimage v1 tool"
         rm -rf $(PRODUCT_OUT)/signed
